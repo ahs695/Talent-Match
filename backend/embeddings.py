@@ -1,27 +1,22 @@
 """
 Embedding utilities for Talent Match.
 
-Responsibilities:
-- Load a sentence-transformer model once at startup (cached globally)
-- Expose an `embed(text: str) -> np.ndarray` function that returns a
-  normalized 1-D embedding vector for any input string
-- Used by store.py when indexing resumes/JDs and by matcher.py at query time
+Loads the sentence-transformer model once at module import time (eager, not lazy)
+so the first request has no warm-up penalty. The model is cached in `_model` and
+shared across all callers.
 """
 
 import numpy as np
+from sentence_transformers import SentenceTransformer
+
+_model = SentenceTransformer("all-MiniLM-L6-v2")
 
 
-_model = None
+def embed_text(text: str) -> np.ndarray:
+    """Return a normalized 1-D embedding vector for `text` (shape: [384])."""
+    return _model.encode(text, normalize_embeddings=True)
 
 
-def get_model():
-    """Lazy-load and cache the sentence-transformer model."""
-    global _model
-    # TODO: initialize sentence_transformers.SentenceTransformer here
-    return _model
-
-
-def embed(text: str) -> np.ndarray:
-    """Return a normalized embedding vector for the given text."""
-    # TODO: call get_model().encode(text, normalize_embeddings=True)
-    raise NotImplementedError
+def embed_batch(texts: list[str]) -> np.ndarray:
+    """Return a normalized 2-D embedding matrix for `texts` (shape: [n, 384])."""
+    return _model.encode(texts, normalize_embeddings=True)
