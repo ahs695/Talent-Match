@@ -54,6 +54,13 @@ class VectorStore:
         """Return a single entry by id, or None if not found."""
         return self._data[collection].get(id)
 
+    def count(self, collection: str) -> int:
+        return len(self._data[collection])
+
+    def delete(self, collection: str, id: str) -> bool:
+        """Remove an entry by id. Returns True if it existed, False otherwise."""
+        return self._data[collection].pop(id, None) is not None
+
     def clear(self, collection: str | None = None) -> None:
         """Clear one collection or all collections (used in tests)."""
         targets = [collection] if collection else list(self._data)

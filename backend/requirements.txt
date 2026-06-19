@@ -6,3 +6,5 @@ google-genai
 pydantic
 python-multipart
 python-dotenv
+pypdf
+python-docx

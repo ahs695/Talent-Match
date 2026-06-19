@@ -55,11 +55,11 @@ Resume:
 """
 
 _FALLBACK: dict[str, Any] = {
-    "fit_score": 0,
+    "fit_score": None,
     "matched_skills": [],
     "missing_skills": [],
-    "rationale": "Analysis unavailable — LLM call failed.",
-    "verdict": "Possible fit",
+    "rationale": "Automated analysis unavailable — the AI reasoning service could not be reached.",
+    "verdict": None,
 }
 
 

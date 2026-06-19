@@ -2,21 +2,23 @@
 Pydantic request/response schemas for the Talent Match API.
 """
 
-from typing import Any, Optional
-from pydantic import BaseModel
+from typing import Annotated, Any, Optional
+from pydantic import BaseModel, Field
+
+NonEmptyStr = Annotated[str, Field(min_length=1)]
 
 
 # --- /ingest ---
 
 class JobItem(BaseModel):
     id: str
-    text: str
+    text: NonEmptyStr
     metadata: dict[str, Any] = {}
 
 
 class ResumeItem(BaseModel):
     id: str
-    text: str
+    text: NonEmptyStr
     metadata: dict[str, Any] = {}
 
 
@@ -62,3 +64,52 @@ class CandidateResult(BaseModel):
 class MatchResponse(BaseModel):
     job_id: str
     results: list[CandidateResult]
+
+
+# --- /jobs/add ---
+
+class AddJobRequest(BaseModel):
+    title: NonEmptyStr
+    text: NonEmptyStr
+    metadata: dict[str, Any] = {}
+
+
+class JobCreated(BaseModel):
+    id: str
+    title: str
+    metadata: dict[str, Any]
+
+
+# --- /resumes/add ---
+
+class AddResumeRequest(BaseModel):
+    name: NonEmptyStr
+    text: NonEmptyStr
+    metadata: dict[str, Any] = {}
+
+
+class ResumeCreated(BaseModel):
+    id: str
+    name: str
+    metadata: dict[str, Any]
+
+
+# --- /resumes ---
+
+class ResumeInfo(BaseModel):
+    id: str
+    name: str
+    metadata: dict[str, Any]
+
+
+class ResumesResponse(BaseModel):
+    resumes: list[ResumeInfo]
+
+
+# --- /resumes/upload ---
+
+class ResumeUploadResponse(BaseModel):
+    id: str
+    name: str
+    text_length: int
+    metadata: dict[str, Any]
